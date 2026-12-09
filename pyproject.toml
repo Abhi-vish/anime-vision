@@ -1,24 +1,29 @@
 [project]
 name = "animevision"
 version = "0.1.0"
-description = "Add your description here"
+description = "Deep learning anime recognizer powered by ResNet-50, Streamlit, and the Jikan API."
 readme = "README.md"
 authors = [
     { name = "Abhi-vish", email = "iamabhishekvishwakarma7@gmail.com" }
 ]
-requires-python = ">=3.14.3"
+requires-python = ">=3.11"
 dependencies = [
-    "numpy>=2.5.5",
-    "pillow>=13.0.0",
-    "requests>=2.34.2",
-    "streamlit>=1.68.0",
-    "torch>=2.15.0",
-    "torchvision>=0.29.2",
+    "numpy>=2.0.0",
+    "pillow>=10.0.0",
+    "requests>=2.31.0",
+    "streamlit>=1.35.0",
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
 ]
 
-[project.scripts]
-animevision = "animevision:main"
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
 
-[build-system]
-requires = ["uv_build>=0.13.6,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
